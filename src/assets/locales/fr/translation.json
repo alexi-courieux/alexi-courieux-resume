@@ -71,6 +71,8 @@
         "repository": "Code source",
         "gallery": "Galerie",
         "galleryImage": "{{alt}} (s'ouvre en taille réelle dans un nouvel onglet)",
+        "galleryPrevious": "Image précédente",
+        "galleryNext": "Image suivante",
         "skills": "Compétences"
       }
     },
