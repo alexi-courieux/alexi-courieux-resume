@@ -18,4 +18,11 @@ export type ProjectSummary = {
 export type ProjectDetail = ProjectSummary & {
     description: string;
     repositoryUrl?: string | null;
+    /** Gallery images, already in display order (set by the API), with alt text in the requested language. */
+    images?: ProjectImage[];
+};
+
+export type ProjectImage = {
+    uri: string;
+    alt: string;
 };

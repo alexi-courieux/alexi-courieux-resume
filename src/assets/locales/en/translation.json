@@ -69,6 +69,8 @@
         "close": "Close project details",
         "visit": "Visit project",
         "repository": "Source code",
+        "gallery": "Gallery",
+        "galleryImage": "{{alt}} (opens full size in a new tab)",
         "skills": "Skills"
       }
     },

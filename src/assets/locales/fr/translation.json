@@ -69,6 +69,8 @@
         "close": "Fermer les informations sur le projet",
         "visit": "Voir le projet",
         "repository": "Code source",
+        "gallery": "Galerie",
+        "galleryImage": "{{alt}} (s'ouvre en taille réelle dans un nouvel onglet)",
         "skills": "Compétences"
       }
     },

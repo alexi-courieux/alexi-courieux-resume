@@ -4,6 +4,7 @@ import GitHubIcon from "@mui/icons-material/GitHub";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import { FC, useEffect } from "react";
 import SkillsShowcase from "../skills/skillsShowcase";
+import ProjectGallery from "./ProjectGallery";
 import { useI18n } from "../../hooks/useI18n";
 import { useProjectDetail } from "../../hooks/usePortfolioApi";
 import Loading from "../loading";
@@ -43,6 +44,7 @@ const ProjectModal: FC<IProps> = ({ project, onClose }) => {
                             </Button>
                         )}
                     </Box>
+                    <ProjectGallery images={detail.images} />
                 </>
             );
             break;
