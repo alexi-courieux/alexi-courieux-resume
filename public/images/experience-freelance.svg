@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <!-- Same monogram and colours as src/components/layout/Logo.tsx (theme primary / contrastText, light and dark). -->
+  <!-- Same monogram and colours as src/components/layout/Logo.tsx (theme primary / contrastText). -->
   <rect fill="#2a6a50" width="40" height="40" rx="8"/>
-  <path stroke="#ffffff" fill="#ffffff" d="M10.5 27 L16 14.5 L21.5 27 M12.5 22.5 H19.5" fill="none" style="fill: none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect stroke="#ffffff" fill="#ffffff" x="26" y="25.5" width="5" height="3" rx="1" style="stroke: none"/>
+  <path fill="none" stroke="#ffffff" d="M10.5 27 L16 14.5 L21.5 27 M12.5 22.5 H19.5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect fill="#ffffff" x="26" y="25.5" width="5" height="3" rx="1"/>
 </svg>
