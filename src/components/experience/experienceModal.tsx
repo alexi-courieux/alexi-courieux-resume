@@ -26,7 +26,7 @@ const ExperienceModal: FC<IProps> = ({ modalExperience , setModalExperience }) =
 
     useEffect(() => {
         if (modalExperience) {
-            listSkills(modalExperience.id);
+            void listSkills(modalExperience.id);
         }
     }, [modalExperience, listSkills]);
 

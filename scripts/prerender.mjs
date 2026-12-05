@@ -4,8 +4,7 @@
 // shell is emitted (the SPA still renders on load).
 import { createServer } from "node:http";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { existsSync } from "node:fs";
-import { extname, join, resolve } from "node:path";
+import { extname, join, resolve, sep } from "node:path";
 
 const SITE = process.env.SITE_URL ?? "https://alexicourieux.com";
 const DIST = resolve("dist");
@@ -81,12 +80,22 @@ async function snapshot() {
   }
   const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".json": "application/json", ".woff2": "font/woff2", ".woff": "font/woff", ".ico": "image/x-icon" };
   const server = createServer(async (req, res) => {
-    const path = decodeURIComponent(new URL(req.url, "http://x").pathname);
-    let file = join(DIST, path);
-    if (!extname(file)) file = join(file, "index.html");
-    if (!file.startsWith(DIST) || !existsSync(file)) file = join(DIST, "index.html");
+    const fallback = join(DIST, "index.html");
+    let file = fallback;
+    try {
+      const requested = resolve(DIST, `.${decodeURIComponent(req.url.split(/[?#]/)[0])}`);
+      // Only serve files that stay inside DIST (blocks ../ traversal and encoded variants).
+      if (requested === DIST || requested.startsWith(DIST + sep)) file = extname(requested) ? requested : join(requested, "index.html");
+    } catch { /* malformed URI: serve the fallback */ }
+    let body;
+    try {
+      body = await readFile(file);
+    } catch {
+      file = fallback;
+      body = await readFile(file);
+    }
     res.setHeader("content-type", types[extname(file)] ?? "application/octet-stream");
-    res.end(await readFile(file));
+    res.end(body);
   }).listen(0);
   const port = server.address().port;
   let browser;
