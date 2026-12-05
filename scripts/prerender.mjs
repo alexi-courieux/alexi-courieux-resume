@@ -154,8 +154,10 @@ async function snapshot() {
         }
       }
     };
-    const styleTag = (scheme, css) =>
-      `<style data-prerender="${scheme}">@media (prefers-color-scheme: ${scheme}) {\n${css.replaceAll("</style", String.raw`<\/style`)}\n}</style>`;
+    const styleTag = (scheme, css) => {
+      const safeCss = css.replaceAll("</style", String.raw`<\/style`);
+      return `<style data-prerender="${scheme}">@media (prefers-color-scheme: ${scheme}) {\n${safeCss}\n}</style>`;
+    };
 
     // Sequential on purpose: the API rate limits bursts, so pages are captured one at a time.
     for (const lang of LANGS) {
