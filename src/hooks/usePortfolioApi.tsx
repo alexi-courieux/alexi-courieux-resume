@@ -25,7 +25,7 @@ export const useProjectList = () => {
 
     useEffect(() => {
         if (i18nLoading || i18n?.language === undefined) return;
-        list();
+        void list();
     }, [i18n.language, i18nLoading, i18n, list]);
 
     return { projects, getState, list };

@@ -10,7 +10,7 @@ const LanguageSwitcher: FC = () => {
         if (language === i18n.language) {
             return;
         }
-        i18n.changeLanguage(language);
+        void i18n.changeLanguage(language);
         document.documentElement.lang = language;
         globalThis.history.replaceState(null, '', buildLanguageUrl(language, true));
     };

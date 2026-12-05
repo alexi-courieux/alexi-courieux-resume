@@ -10,6 +10,8 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Default; theme.ts overrides it per colour mode. */
+  --focus: #2a6a50;
 }
 
 body {
@@ -25,11 +27,6 @@ body {
 
 a {
   color: inherit;
-}
-
-/* Default; theme.ts overrides it per colour mode. */
-:root {
-  --focus: #2a6a50;
 }
 
 /* One focus ring, 2px in the accent, never animated. */

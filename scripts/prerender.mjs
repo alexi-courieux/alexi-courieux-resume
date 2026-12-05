@@ -63,11 +63,11 @@ function buildShell(lang) {
 
 // 1. head-only shells
 const shells = {};
-for (const lang of LANGS) {
+await Promise.all(LANGS.map(async (lang) => {
   shells[lang] = buildShell(lang);
   await mkdir(join(DIST, lang), { recursive: true });
   await writeFile(join(DIST, lang, "index.html"), shells[lang]);
-}
+}));
 
 // 2. optional content snapshot
 async function snapshot() {
@@ -143,23 +143,25 @@ async function snapshot() {
     // Retries a failed capture after a growing pause; each attempt only re-requests the API calls not cached yet.
     const RETRY_DELAYS_MS = [10_000, 30_000, 60_000];
     const capture = async (lang, colorScheme) => {
+      // Sequential on purpose: each retry must wait for the previous attempt and its pause.
       for (let attempt = 0; ; attempt++) {
         try {
-          return await captureOnce(lang, colorScheme);
+          return await captureOnce(lang, colorScheme); // NOSONAR
         } catch (error) {
           if (attempt >= RETRY_DELAYS_MS.length) throw error;
           console.warn(`[prerender] ${lang} ${colorScheme}: ${error.message.split("\n")[0]}, retrying in ${RETRY_DELAYS_MS[attempt] / 1000}s`);
-          await new Promise((done) => setTimeout(done, RETRY_DELAYS_MS[attempt]));
+          await new Promise((done) => setTimeout(done, RETRY_DELAYS_MS[attempt])); // NOSONAR
         }
       }
     };
     const styleTag = (scheme, css) =>
-      `<style data-prerender="${scheme}">@media (prefers-color-scheme: ${scheme}) {\n${css.replaceAll("</style", "<\\/style")}\n}</style>`;
+      `<style data-prerender="${scheme}">@media (prefers-color-scheme: ${scheme}) {\n${css.replaceAll("</style", String.raw`<\/style`)}\n}</style>`;
 
+    // Sequential on purpose: the API rate limits bursts, so pages are captured one at a time.
     for (const lang of LANGS) {
       try {
-        const light = await capture(lang, "light");
-        const dark = await capture(lang, "dark");
+        const light = await capture(lang, "light"); // NOSONAR
+        const dark = await capture(lang, "dark"); // NOSONAR
         // The app picks its theme from prefers-color-scheme, and light and dark render different class names and
         // logos. The light markup stays in #root (what crawlers read); the dark one waits in a <template> and is
         // swapped in synchronously, before first paint, when the visitor's system is dark. Each CSS set only applies
@@ -172,7 +174,7 @@ async function snapshot() {
         shells[lang] = shells[lang]
           .replace("</head>", () => `  ${styleTag("light", light.css)}\n    ${styleTag("dark", dark.css)}\n  </head>`)
           .replace('<div id="root"></div>', () => `<div id="root">${light.html}</div>\n    ${swap}`);
-        await writeFile(join(DIST, lang, "index.html"), shells[lang]);
+        await writeFile(join(DIST, lang, "index.html"), shells[lang]); // NOSONAR
         console.log(`[prerender] ${lang}: light and dark content snapshots injected`);
       } catch (error) {
         console.warn(`[prerender] ${lang}: snapshot failed (${error.message.split("\n")[0]}), keeping head-only shell`);

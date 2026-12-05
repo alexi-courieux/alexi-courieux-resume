@@ -14,7 +14,7 @@ const resources = {
   },
 };
 
-i18next.use(initReactI18next).init({
+void i18next.use(initReactI18next).init({
   resources,
   supportedLngs: Object.keys(resources),
   fallbackLng: "en",

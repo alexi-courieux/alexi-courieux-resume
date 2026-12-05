@@ -36,7 +36,7 @@ const useEducationApi = ({ getOnLoad = false }: UseEducationApiProps): UseEducat
                 return;
             }
 
-            list();
+            void list();
         }
     }, [getOnLoad, i18nLoading, i18n, list]);
 

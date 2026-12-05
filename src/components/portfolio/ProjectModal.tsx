@@ -23,7 +23,7 @@ const ProjectModal: FC<IProps> = ({ project, onClose }) => {
     const { project: detail, getState, read } = useProjectDetail();
 
     useEffect(() => {
-        if (project) read(project.id);
+        if (project) void read(project.id);
     }, [project, read]);
 
     let body;

@@ -58,9 +58,9 @@ const useExperienceApi = ({ experienceId, getOnLoad = false }: UseExperienceApiP
             }
 
             if (experienceId) {
-                read();
+                void read();
             } else {
-                list();
+                void list();
             }
         }
     }, [experienceId, i18n, i18n.language, i18nLoading, list, read, getOnLoad]);

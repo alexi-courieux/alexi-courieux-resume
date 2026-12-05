@@ -42,7 +42,7 @@ const useSkillApi = ({ getOnLoad = false }: UseSkillApiProps): UseSkillApiResult
                 return;
             }
 
-            list();
+            void list();
         }
     }, [getOnLoad, i18nLoading, i18n, list]);
 
